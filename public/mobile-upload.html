@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#154273">
+    <title>Schuldenvrij mobile upload</title>
+    <link rel="icon" href="./assets/schuldenvrij-mark.svg" type="image/svg+xml">
+    <style>
+      :root {
+        --blue: #154273;
+        --blue-2: #01689b;
+        --blue-4: #f1f7fc;
+        --header-blue: #93cbe3;
+        --yellow: #ffb612;
+        --ink: #1b1b1b;
+        --muted: #535353;
+        --line: #d7d7d7;
+        --surface: #f2f2f2;
+        --success: #39870c;
+        --danger: #d52b1e;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--surface);
+        line-height: 1.5;
+      }
+
+      .shell {
+        width: min(520px, 100%);
+        margin: 0 auto;
+        padding: 0 14px 32px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-inline: -14px;
+        margin-bottom: 22px;
+        padding: 11px 14px;
+        background: var(--header-blue);
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .brand span {
+        display: block;
+        color: #142b3b;
+        font-size: 0.9rem;
+      }
+
+      .brand strong {
+        display: block;
+        color: #000;
+        font-size: 1.25rem;
+      }
+
+      .card {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 0;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        color: var(--ink);
+        font-size: 1.55rem;
+        line-height: 1.15;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 2px solid var(--blue-2);
+        border-radius: 0;
+        color: var(--blue);
+        background: #fff;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .button.primary {
+        color: #111;
+        background: var(--yellow);
+        border-color: var(--yellow);
+      }
+
+      input[type="file"] {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .status {
+        min-height: 26px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      .status.error {
+        color: var(--danger);
+      }
+
+      .list {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .file {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--blue-4);
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="brand">
+        <img src="./assets/schuldenvrij-mark.svg" alt="" aria-hidden="true">
+        <div>
+          <span id="brandMeta">Phone upload</span>
+          <strong>Schuldenvrij</strong>
+        </div>
+      </div>
+
+      <section class="card">
+        <h1 id="title">Take a document photo</h1>
+        <p class="muted" id="intro">Photos uploaded here will appear on the desktop session that showed the QR code.</p>
+
+        <div class="actions">
+          <label class="button primary">
+            <input id="cameraInput" type="file" accept="image/*" capture="environment">
+            <span id="cameraLabel">Take photo</span>
+          </label>
+          <label class="button">
+            <input id="fileInput" type="file" multiple accept="image/*,application/pdf,text/plain,.txt,.csv">
+            <span id="fileLabel">Choose files</span>
+          </label>
+        </div>
+
+        <div class="status" id="status">Ready.</div>
+        <div class="list" id="fileList"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const sessionId = params.get("s") || "";
+      const token = params.get("t") || "";
+      const language = params.get("lang") === "nl" ? "nl" : "en";
+
+      const copy = {
+        nl: {
+          brandMeta: "Telefoonupload",
+          title: "Maak een documentfoto",
+          intro: "Foto's die u hier uploadt verschijnen in de desktopsessie met de QR-code.",
+          camera: "Foto maken",
+          files: "Bestanden kiezen",
+          ready: "Klaar om te uploaden.",
+          invalid: "Deze uploadlink is ongeldig of verlopen.",
+          preparing: ({ count }) => `${count} bestand${count === 1 ? "" : "en"} voorbereiden...`,
+          uploading: "Uploaden naar desktop...",
+          uploaded: ({ count }) => `${count} bestand${count === 1 ? "" : "en"} naar desktop gestuurd.`,
+          failed: "Upload mislukt. Controleer of telefoon en desktop op hetzelfde netwerk zitten."
+        },
+        en: {
+          brandMeta: "Phone upload",
+          title: "Take a document photo",
+          intro: "Photos uploaded here will appear on the desktop session that showed the QR code.",
+          camera: "Take photo",
+          files: "Choose files",
+          ready: "Ready to upload.",
+          invalid: "This upload link is invalid or expired.",
+          preparing: ({ count }) => `Preparing ${count} file${count === 1 ? "" : "s"}...`,
+          uploading: "Uploading to desktop...",
+          uploaded: ({ count }) => `Sent ${count} file${count === 1 ? "" : "s"} to desktop.`,
+          failed: "Upload failed. Check that phone and desktop are on the same network."
+        }
+      }[language];
+
+      const dom = {
+        brandMeta: document.querySelector("#brandMeta"),
+        title: document.querySelector("#title"),
+        intro: document.querySelector("#intro"),
+        cameraLabel: document.querySelector("#cameraLabel"),
+        fileLabel: document.querySelector("#fileLabel"),
+        cameraInput: document.querySelector("#cameraInput"),
+        fileInput: document.querySelector("#fileInput"),
+        status: document.querySelector("#status"),
+        fileList: document.querySelector("#fileList")
+      };
+
+      dom.brandMeta.textContent = copy.brandMeta;
+      dom.title.textContent = copy.title;
+      dom.intro.textContent = copy.intro;
+      dom.cameraLabel.textContent = copy.camera;
+      dom.fileLabel.textContent = copy.files;
+      setStatus(copy.ready);
+
+      if (!sessionId || !token) {
+        setStatus(copy.invalid, "error");
+        dom.cameraInput.disabled = true;
+        dom.fileInput.disabled = true;
+      }
+
+      dom.cameraInput.addEventListener("change", (event) => handleFiles([...event.target.files]));
+      dom.fileInput.addEventListener("change", (event) => handleFiles([...event.target.files]));
+
+      async function handleFiles(files) {
+        if (!files.length) return;
+        setStatus(copy.preparing({ count: files.length }));
+        try {
+          const prepared = [];
+          for (const file of files) prepared.push(await prepareFile(file));
+
+          setStatus(copy.uploading);
+          const response = await fetch(`/api/mobile-sessions/${encodeURIComponent(sessionId)}/files?token=${encodeURIComponent(token)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ files: prepared })
+          });
+          if (!response.ok) throw new Error(await response.text());
+
+          renderFiles(prepared);
+          setStatus(copy.uploaded({ count: prepared.length }), "success");
+        } catch (error) {
+          setStatus(copy.failed, "error");
+        } finally {
+          dom.cameraInput.value = "";
+          dom.fileInput.value = "";
+        }
+      }
+
+      async function prepareFile(file) {
+        if (file.type.startsWith("image/")) {
+          const dataUrl = await resizeImage(file);
+          return {
+            name: file.name || `document-${new Date().toISOString().slice(0, 19)}.jpg`,
+            type: "image/jpeg",
+            size: Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75),
+            lastModified: file.lastModified || Date.now(),
+            dataUrl
+          };
+        }
+
+        return {
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          size: file.size,
+          lastModified: file.lastModified || Date.now(),
+          dataUrl: await readAsDataUrl(file)
+        };
+      }
+
+      function resizeImage(file) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => {
+            const maxSide = 2000;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            const context = canvas.getContext("2d", { alpha: false });
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(image.src);
+            resolve(canvas.toDataURL("image/jpeg", 0.88));
+          };
+          image.onerror = reject;
+          image.src = URL.createObjectURL(file);
+        });
+      }
+
+      function readAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderFiles(files) {
+        for (const file of files) {
+          const item = document.createElement("div");
+          item.className = "file";
+          item.textContent = file.name;
+          dom.fileList.prepend(item);
+        }
+      }
+
+      function setStatus(message, type = "") {
+        dom.status.textContent = message;
+        dom.status.className = `status ${type}`.trim();
+      }
+    </script>
+  </body>
+</html>

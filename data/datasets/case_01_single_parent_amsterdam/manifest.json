@@ -1,0 +1,100 @@
+{
+  "id": "case_01_single_parent_amsterdam",
+  "title": "Single parent in Amsterdam with urgent rent arrears and missed benefits",
+  "profile": {
+    "city": "Amsterdam",
+    "adults": 1,
+    "children": 2,
+    "netMonthlyIncome": 1690,
+    "annualIncome": 27900,
+    "rent": 820,
+    "assets": 950
+  },
+  "generatedAt": "2026-04-25T12:02:33.135Z",
+  "documents": [
+    {
+      "id": "dienst_toeslagen_attendering_inkomen_photo",
+      "title": "Dienst Toeslagen - Attenderingsbrief inkomen",
+      "kind": "benefit_notice",
+      "expected": {
+        "creditor": "Dienst Toeslagen",
+        "documentKind": "benefit"
+      },
+      "files": {
+        "pdf": "data/datasets/case_01_single_parent_amsterdam/documents/dienst_toeslagen_attendering_inkomen_photo.pdf",
+        "text": "data/datasets/case_01_single_parent_amsterdam/text/dienst_toeslagen_attendering_inkomen_photo.txt",
+        "photo": "data/datasets/case_01_single_parent_amsterdam/photos/dienst_toeslagen_attendering_inkomen_photo_page_1.jpg",
+        "photos": [
+          "data/datasets/case_01_single_parent_amsterdam/photos/dienst_toeslagen_attendering_inkomen_photo_page_1.jpg",
+          "data/datasets/case_01_single_parent_amsterdam/photos/dienst_toeslagen_attendering_inkomen_photo_page_2.jpg"
+        ]
+      }
+    },
+    {
+      "id": "woningcorporatie_huurachterstand",
+      "title": "Woningstichting Stadgenoot - Huurachterstand - voorkom verdere maatregelen",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Woningstichting Stadgenoot",
+        "amount": 2340,
+        "debtType": "rent_arrears",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_01_single_parent_amsterdam/documents/woningcorporatie_huurachterstand.pdf",
+        "text": "data/datasets/case_01_single_parent_amsterdam/text/woningcorporatie_huurachterstand.txt"
+      }
+    },
+    {
+      "id": "cjib_aanmaning_verkeersboete_photo",
+      "title": "CJIB - Aanmaning verkeersboete",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "CJIB",
+        "amount": 980.3,
+        "debtType": "cjib_fine",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_01_single_parent_amsterdam/documents/cjib_aanmaning_verkeersboete_photo.pdf",
+        "text": "data/datasets/case_01_single_parent_amsterdam/text/cjib_aanmaning_verkeersboete_photo.txt",
+        "photo": "data/datasets/case_01_single_parent_amsterdam/photos/cjib_aanmaning_verkeersboete_photo.jpg",
+        "photos": [
+          "data/datasets/case_01_single_parent_amsterdam/photos/cjib_aanmaning_verkeersboete_photo.jpg"
+        ]
+      }
+    },
+    {
+      "id": "waternet_waterschapsbelasting",
+      "title": "Waternet - Aanslag waterschapsbelasting",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Waternet",
+        "amount": 316.2,
+        "debtType": "government_tax",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_01_single_parent_amsterdam/documents/waternet_waterschapsbelasting.pdf",
+        "text": "data/datasets/case_01_single_parent_amsterdam/text/waternet_waterschapsbelasting.txt"
+      }
+    },
+    {
+      "id": "loonstrook_zorggroep_amstel",
+      "title": "Zorggroep Amstel - Loonstrook",
+      "kind": "income_document",
+      "expected": {
+        "amount": 1690,
+        "documentKind": "income"
+      },
+      "files": {
+        "pdf": "data/datasets/case_01_single_parent_amsterdam/documents/loonstrook_zorggroep_amstel.pdf",
+        "text": "data/datasets/case_01_single_parent_amsterdam/text/loonstrook_zorggroep_amstel.txt",
+        "photo": "data/datasets/case_01_single_parent_amsterdam/photos/loonstrook_zorggroep_amstel.jpg",
+        "photos": [
+          "data/datasets/case_01_single_parent_amsterdam/photos/loonstrook_zorggroep_amstel.jpg"
+        ]
+      }
+    }
+  ]
+}

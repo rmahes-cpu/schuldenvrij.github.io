@@ -1,0 +1,101 @@
+{
+  "id": "case_02_childcare_overpayment_family",
+  "title": "Two-parent household with childcare mismatch and Toeslagen repayment",
+  "profile": {
+    "city": "Utrecht",
+    "adults": 2,
+    "children": 1,
+    "netMonthlyIncome": 3120,
+    "annualIncome": 48100,
+    "rent": 1040,
+    "assets": 4200
+  },
+  "generatedAt": "2026-04-25T12:02:33.501Z",
+  "documents": [
+    {
+      "id": "dienst_toeslagen_attendering_kinderopvanguren",
+      "title": "Dienst Toeslagen - Attenderingsbrief inkomen",
+      "kind": "benefit_notice",
+      "expected": {
+        "creditor": "Dienst Toeslagen",
+        "documentKind": "benefit"
+      },
+      "files": {
+        "pdf": "data/datasets/case_02_childcare_overpayment_family/documents/dienst_toeslagen_attendering_kinderopvanguren.pdf",
+        "text": "data/datasets/case_02_childcare_overpayment_family/text/dienst_toeslagen_attendering_kinderopvanguren.txt",
+        "photo": "data/datasets/case_02_childcare_overpayment_family/photos/dienst_toeslagen_attendering_kinderopvanguren_page_1.jpg",
+        "photos": [
+          "data/datasets/case_02_childcare_overpayment_family/photos/dienst_toeslagen_attendering_kinderopvanguren_page_1.jpg",
+          "data/datasets/case_02_childcare_overpayment_family/photos/dienst_toeslagen_attendering_kinderopvanguren_page_2.jpg"
+        ]
+      }
+    },
+    {
+      "id": "kinderopvang_factuur_bso",
+      "title": "BSO De Springplank - Factuur kinderopvang",
+      "kind": "expense_document",
+      "expected": {
+        "creditor": "BSO De Springplank",
+        "amount": 1034.6,
+        "documentKind": "expense"
+      },
+      "files": {
+        "pdf": "data/datasets/case_02_childcare_overpayment_family/documents/kinderopvang_factuur_bso.pdf",
+        "text": "data/datasets/case_02_childcare_overpayment_family/text/kinderopvang_factuur_bso.txt",
+        "photo": "data/datasets/case_02_childcare_overpayment_family/photos/kinderopvang_factuur_bso.jpg",
+        "photos": [
+          "data/datasets/case_02_childcare_overpayment_family/photos/kinderopvang_factuur_bso.jpg"
+        ]
+      }
+    },
+    {
+      "id": "dienst_toeslagen_terugvordering_kot",
+      "title": "Dienst Toeslagen - Terugbetalen kinderopvangtoeslag",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Dienst Toeslagen",
+        "amount": 1688.4,
+        "debtType": "government_tax",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_02_childcare_overpayment_family/documents/dienst_toeslagen_terugvordering_kot.pdf",
+        "text": "data/datasets/case_02_childcare_overpayment_family/text/dienst_toeslagen_terugvordering_kot.txt"
+      }
+    },
+    {
+      "id": "zorgverzekeraar_premieachterstand",
+      "title": "VGZ Zorgverzekeraar - Premieachterstand zorgverzekering",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "VGZ Zorgverzekeraar",
+        "amount": 536.88,
+        "debtType": "health_insurance",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_02_childcare_overpayment_family/documents/zorgverzekeraar_premieachterstand.pdf",
+        "text": "data/datasets/case_02_childcare_overpayment_family/text/zorgverzekeraar_premieachterstand.txt",
+        "photo": "data/datasets/case_02_childcare_overpayment_family/photos/zorgverzekeraar_premieachterstand.jpg",
+        "photos": [
+          "data/datasets/case_02_childcare_overpayment_family/photos/zorgverzekeraar_premieachterstand.jpg"
+        ]
+      }
+    },
+    {
+      "id": "energie_jaarafrekening_achterstand",
+      "title": "Eneco - Betalingsherinnering termijnbedragen",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Eneco",
+        "amount": 742.15,
+        "debtType": "utilities",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_02_childcare_overpayment_family/documents/energie_jaarafrekening_achterstand.pdf",
+        "text": "data/datasets/case_02_childcare_overpayment_family/text/energie_jaarafrekening_achterstand.txt"
+      }
+    }
+  ]
+}

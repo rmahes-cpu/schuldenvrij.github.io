@@ -1,0 +1,107 @@
+{
+  "researchedAt": "2026-04-25",
+  "sources": [
+    {
+      "name": "Evaluatie Pilot Muteren - Dienst Toeslagen",
+      "url": "https://open.overheid.nl/documenten/fceb848b-1a48-4133-a9ae-8bea90045722/file",
+      "localFile": "data/source_documents/open_overheid_evaluatie_pilot_muteren_conceptbrieven.pdf",
+      "useCase": "Concept attenderingsbrieven for income and kinderopvangtoeslag mutation workflows."
+    },
+    {
+      "name": "Informatieblad zorgtoeslag 2026",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/informatieblad_zorgtoeslag_tg7211z61pl.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_informatieblad_zorgtoeslag_2026.pdf",
+      "useCase": "Eligibility language, income and asset thresholds, and beschikking process."
+    },
+    {
+      "name": "Informatieblad huurtoeslag 2026",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/informatieblad_huurtoeslag_tg7201z61pl.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_informatieblad_huurtoeslag_2026.pdf",
+      "useCase": "Rent, household, income, and asset eligibility signals."
+    },
+    {
+      "name": "Informatieblad kinderopvangtoeslag 2026",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/informatieblad_kinderopvangtoeslag_tg7231z61pl.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_informatieblad_kinderopvangtoeslag_2026.pdf",
+      "useCase": "Childcare contract, hours, LRK, and application data requirements."
+    },
+    {
+      "name": "Informatieblad kindgebonden budget 2026",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/informatieblad_kindgebonden_budget_tg7221z61pl.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_informatieblad_kindgebonden_budget_2026.pdf",
+      "useCase": "Child-related benefit eligibility and follow-up checklist language."
+    },
+    {
+      "name": "Verzoek persoonlijke betalingsregeling toeslagen",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/verzoek_betalingsregeling_uitstel_betaling_premie_v_particulieren_tg3042z16fol.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_verzoek_persoonlijke_betalingsregeling.pdf",
+      "useCase": "Data requirements for debt, income, assets, living costs, and payment capacity."
+    },
+    {
+      "name": "Toelichting persoonlijke betalingsregeling toeslagen",
+      "url": "https://download.belastingdienst.nl/toeslagen/docs/toel_verzoek_betalingsregeling_uitstel_betaling_premie_v_particulieren_tg3042b15fol.pdf",
+      "localFile": "data/source_documents/dienst_toeslagen_toelichting_persoonlijke_betalingsregeling.pdf",
+      "useCase": "Terminology and explanation for payment-arrangement applications."
+    },
+    {
+      "name": "Waternet verzoek om kwijtschelding",
+      "url": "https://www.waternet.nl/siteassets/service/waterschapsbelasting/kwijtschelding-aanvragen.pdf",
+      "localFile": "data/source_documents/waternet_kwijtschelding_aanvragen_downloaded_page.html",
+      "useCase": "Kwijtschelding questions and evidence requirements; direct curl returned HTML in this environment."
+    },
+    {
+      "name": "Waternet kwijtschelding information",
+      "url": "https://www.waternet.nl/service-en-contact/waterschapsbelasting/kwijtschelding/",
+      "localFile": null,
+      "useCase": "Kwijtschelding conditions and payment-pause behavior."
+    },
+    {
+      "name": "CJIB betalingsregeling",
+      "url": "https://www.cjib.nl/betalingsregeling",
+      "localFile": null,
+      "useCase": "CJIB payment arrangement behavior and letter-code taxonomy."
+    },
+    {
+      "name": "Gemeente Amsterdam laag inkomen en weinig vermogen",
+      "url": "https://www.amsterdam.nl/werk-inkomen/hulp-bij-laag-inkomen/laag-inkomen-weinig-vermogen/",
+      "localFile": null,
+      "useCase": "Amsterdam low-income and low-asset thresholds."
+    },
+    {
+      "name": "Gemeente Amsterdam betalingsregeling belastingaanslag",
+      "url": "https://www.amsterdam.nl/belastingen/betalingsregeling-afspreken/",
+      "localFile": null,
+      "useCase": "Municipal tax payment-arrangement conditions."
+    },
+    {
+      "name": "Gemeente Amsterdam bijzondere bijstand",
+      "url": "https://www.amsterdam.nl/werk-en-inkomen/regelingen-bij-laag-inkomen-pak-je-kans/regelingen-alfabet/bijzondere-bijstand/",
+      "localFile": null,
+      "useCase": "Special-assistance eligibility and evidence requirements."
+    },
+    {
+      "name": "KVK specimen invoice",
+      "url": "https://production-site-nl.kvk.bloomreach.cloud/binaries/content/assets/kvkwebsite-nl/categorie/producten-bestellen/voorbeeld-factuur.pdf",
+      "localFile": "data/source_documents/kvk_voorbeeld_factuur_specimen.pdf",
+      "useCase": "Specimen invoice layout for OCR and invoice-vs-debt classification."
+    },
+    {
+      "name": "KVK specimen payment reminder",
+      "url": "https://production-site-nl.kvk.bloomreach.cloud/binaries/content/assets/kvkwebsite-nl/categorie/producten-bestellen/voorbeeld-betalingsherinnering.pdf",
+      "localFile": "data/source_documents/kvk_voorbeeld_betalingsherinnering_specimen.pdf",
+      "useCase": "Specimen betalingsherinnering layout."
+    },
+    {
+      "name": "KVK specimen aanmaning",
+      "url": "https://production-site-nl.kvk.bloomreach.cloud/binaries/content/assets/kvkwebsite-nl/categorie/producten-bestellen/voorbeeld-aanmaning.pdf",
+      "localFile": "data/source_documents/kvk_voorbeeld_aanmaning_specimen.pdf",
+      "useCase": "Specimen aanmaning layout."
+    },
+    {
+      "name": "KVK specimen stornering automatische incasso",
+      "url": "https://production-site-nl.kvk.bloomreach.cloud/binaries/content/assets/kvkwebsite-nl/categorie/producten-bestellen/voorbeeld-stornering-automatische-incasso.pdf",
+      "localFile": "data/source_documents/kvk_voorbeeld_stornering_specimen.pdf",
+      "useCase": "Specimen direct-debit reversal layout."
+    }
+  ]
+}

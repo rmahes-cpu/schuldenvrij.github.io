@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Schuldenvrij">
+  <path fill="#154273" d="M14 14.5A6.5 6.5 0 0 1 20.5 8H42l8 8v33.5A6.5 6.5 0 0 1 43.5 56h-23A6.5 6.5 0 0 1 14 49.5v-35Z"/>
+  <path fill="#01689B" d="M42 8v7.25A2.75 2.75 0 0 0 44.75 18H50L42 8Z"/>
+  <path fill="none" stroke="#E5F0F9" stroke-linecap="round" stroke-width="4" d="M23 24h18M23 33.5h13M23 43h7"/>
+  <path fill="none" stroke="#FFB612" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="m30 43 6.2 6.5L48 34"/>
+</svg>

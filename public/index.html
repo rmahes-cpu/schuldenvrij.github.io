@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#154273">
+    <title>Schuldenvrij</title>
+    <link rel="icon" href="./assets/schuldenvrij-mark.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <style>
+      :root{color-scheme:light;--blue:#154273;--blue-2:#01689b;--blue-3:#e5f0f9;--yellow:#ffb612;--ink:#1b1b1b;--muted:#535353;--line:#d7d7d7;--surface:#f5f7fb;--panel:#fff;--focus:#007bc7;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--surface);color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit}.site-header{background:#fff}.brand-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px clamp(16px,4vw,48px);border-top:4px solid var(--blue);border-bottom:1px solid var(--line)}.brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{display:block;flex:0 0 auto;width:52px;height:52px}.brand-lockup strong{display:block;font-size:1.25rem}.hero-band{background:var(--blue);color:#fff}.hero-inner,.page-shell{width:min(1120px,100%);margin:0 auto;padding-inline:clamp(16px,4vw,48px)}.hero-inner{padding-block:28px 34px}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}.hero-grid h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:0}.hero-grid p{max-width:62ch;margin:10px 0 0;font-size:1.08rem}.topbar-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.primary-button,.ghost-button{min-height:44px;border:2px solid transparent;border-radius:8px;padding:0 16px;font-weight:700;white-space:nowrap}.primary-button{background:var(--yellow);color:#111}.ghost-button{background:#fff;color:var(--blue);border-color:#fff}.page-shell{padding-block:26px 48px}.app-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}.workspace,.results-rail{display:grid;gap:22px;min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 16px 36px rgba(21,66,115,.08);padding:24px;min-width:0}.panel-heading{display:flex;align-items:start;justify-content:space-between;gap:18px;margin-bottom:18px}.panel-heading h2{margin:3px 0 0;font-size:1.55rem;line-height:1.2}.eyebrow{margin:0;color:var(--blue-2);font-size:.82rem;font-weight:700;text-transform:uppercase}.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}.step{display:flex;gap:10px;align-items:center;min-height:58px;padding:12px 16px;color:var(--blue);text-decoration:none;font-weight:700;border:1px solid var(--line);border-radius:8px;background:#fff}.step span{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:#e5f0f9;color:var(--blue);font-size:.9rem}.profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.summary-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent}.metric{min-height:92px;padding:16px;border:1px solid var(--line);border-radius:8px;background:#fff}.metric span{display:block;color:var(--muted);font-size:.86rem}.metric strong{display:block;margin-top:4px;color:var(--blue);font-size:1.65rem;line-height:1}@media(max-width:980px){.hero-grid,.app-shell{grid-template-columns:1fr}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar-actions{justify-content:flex-start}}@media(max-width:680px){.brand-strip,.panel-heading{align-items:stretch;flex-direction:column}.hero-inner,.page-shell{padding-inline:14px}.topbar-actions{display:grid;grid-template-columns:1fr 1fr}.primary-button,.ghost-button{width:100%}.stepper,.summary-strip,.profile-grid{grid-template-columns:1fr}.panel{padding:16px}}
+    </style>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-strip">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="./assets/schuldenvrij-mark.svg" width="52" height="52" alt="" aria-hidden="true">
+          <div>
+            <span class="brand-agency" data-i18n="brand.agency">Toeslagen & schuldhulp</span>
+            <strong data-i18n="brand.name">Schuldenvrij</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-band">
+        <div class="hero-inner">
+          <div class="hero-grid">
+            <div>
+              <p class="section-kicker" data-i18n="hero.kicker">Documenten, toeslagen en betaalregelingen</p>
+              <h1 data-i18n="hero.title">Schuldenvrij</h1>
+              <p data-i18n="hero.subtitle">Lees brieven en scans, vind mogelijke toeslagen en maak een haalbaar actieplan.</p>
+            </div>
+            <div class="hero-tools">
+              <div class="language-switch" id="languageSwitch" aria-label="Language">
+                <button class="language-button is-active" type="button" data-lang="nl">NL</button>
+                <button class="language-button" type="button" data-lang="en">EN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <nav class="stepper" aria-label="Workflow">
+        <div class="stepper-heading">
+          <span data-i18n="workflow.eyebrow">Proces</span>
+          <strong data-i18n="workflow.title">Schuldenvrij plan</strong>
+        </div>
+        <a href="#intake" class="step is-active" data-step-link="1"><span class="step-marker">1</span> <strong data-i18n="step.intake">Documenten</strong></a>
+        <a href="#profile" class="step" data-step-link="2"><span class="step-marker">2</span> <strong data-i18n="step.profile">Financieel profiel</strong></a>
+        <a href="#benefits" class="step" data-step-link="3"><span class="step-marker">3</span> <strong data-i18n="step.benefits">Toeslagencheck</strong></a>
+        <a href="#payoff" class="step" data-step-link="4"><span class="step-marker">4</span> <strong data-i18n="step.payoff">Betaalplan</strong></a>
+        <a href="#action-pack" class="step" data-step-link="5"><span class="step-marker">5</span> <strong data-i18n="step.actionPack">Actiepakket</strong></a>
+      </nav>
+
+      <div class="app-shell">
+        <section class="workspace">
+          <section id="intake" class="panel" data-step-panel="1">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" data-i18n="stage.one">Stap 1</p>
+                <h2 data-i18n="intake.title">Documenten verzamelen</h2>
+              </div>
+              <button class="ghost-button compact" id="clearFilesButton" type="button" hidden data-i18n="button.clear">Wissen</button>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <span class="dropzone-title" data-i18n="intake.dropTitle">Upload brieven, loonstroken, beschikkingen of scans</span>
+              <span class="dropzone-meta" data-i18n="intake.dropMeta">PDF, JPG, PNG, TXT of CSV</span>
+              <span class="intake-actions">
+                <button class="upload-action primary-upload" id="chooseFilesButton" type="button" data-i18n="intake.chooseFiles">Bestanden kiezen</button>
+                <button class="upload-action camera-upload" id="takePhotoButton" type="button" data-i18n="intake.takePhoto">Foto maken</button>
+              </span>
+              <input id="fileInput" type="file" multiple accept="image/*,application/pdf,text/plain,.txt,.csv">
+              <input id="cameraInput" type="file" accept="image/*" capture="environment">
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+            <div class="status-line" id="ocrStatus" aria-live="polite" hidden></div>
+          </section>
+
+          <section id="profile" class="panel" data-step-panel="2" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" data-i18n="stage.two">Stap 2</p>
+                <h2 data-i18n="profile.title">Financieel profiel</h2>
+              </div>
+            </div>
+
+            <div class="document-insights" id="documentInsights" hidden></div>
+
+            <form class="profile-builder" id="profileForm">
+              <section class="profile-section">
+                <header>
+                  <span>1</span>
+                  <div>
+                    <h3 data-i18n="profile.section.identity">Persoonlijke gegevens</h3>
+                    <p data-i18n="profile.section.identityHelp">Controleer de gegevens die uit de documenten zijn gehaald.</p>
+                  </div>
+                </header>
+                <div class="profile-fields">
+                  <label class="field">
+                    <span data-i18n="field.name">Naam</span>
+                    <input name="name" autocomplete="name" data-i18n-placeholder="placeholder.name" placeholder="Voornaam Achternaam">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.city">Woonplaats</span>
+                    <input name="city" autocomplete="address-level2" placeholder="Amsterdam">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.postcode">Postcode</span>
+                    <input name="postcode" autocomplete="postal-code" placeholder="1012 AB">
+                  </label>
+                </div>
+              </section>
+
+              <section class="profile-section">
+                <header>
+                  <span>2</span>
+                  <div>
+                    <h3 data-i18n="profile.section.household">Huishouden</h3>
+                    <p data-i18n="profile.section.householdHelp">Deze waarden bepalen welke toeslagregels worden getest.</p>
+                  </div>
+                </header>
+                <div class="profile-fields">
+                  <label class="field">
+                    <span data-i18n="field.adults">Volwassenen</span>
+                    <input name="adults" type="number" min="1" max="8" value="1">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.children">Kinderen</span>
+                    <input name="children" type="number" min="0" max="12" value="0">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.youngestChildAge">Leeftijd jongste kind</span>
+                    <input name="youngestChildAge" type="number" min="0" max="21" placeholder="8">
+                  </label>
+                </div>
+              </section>
+
+              <section class="profile-section">
+                <header>
+                  <span>3</span>
+                  <div>
+                    <h3 data-i18n="profile.section.income">Inkomen en vermogen</h3>
+                    <p data-i18n="profile.section.incomeHelp">Vul aan wat niet duidelijk in de brieven staat.</p>
+                  </div>
+                </header>
+                <div class="profile-fields">
+                  <label class="field">
+                    <span data-i18n="field.netIncome">Netto inkomen per maand</span>
+                    <input name="netMonthlyIncome" inputmode="decimal" data-currency="eur" placeholder="€ 1650">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.annualIncome">Fiscaal jaarinkomen</span>
+                    <input name="annualIncome" inputmode="decimal" data-currency="eur" placeholder="€ 27926">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.assets">Vermogen op peildatum</span>
+                    <input name="assets" inputmode="decimal" data-currency="eur" placeholder="€ 1200">
+                  </label>
+                </div>
+              </section>
+
+              <section class="profile-section">
+                <header>
+                  <span>4</span>
+                  <div>
+                    <h3 data-i18n="profile.section.costs">Wonen en aflosruimte</h3>
+                    <p data-i18n="profile.section.costsHelp">Gebruik maandbedragen zodat het betaalplan klopt.</p>
+                  </div>
+                </header>
+                <div class="profile-fields">
+                  <label class="field">
+                    <span data-i18n="field.rent">Basishuur per maand</span>
+                    <input name="rent" inputmode="decimal" data-currency="eur" placeholder="€ 780">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.fixedCosts">Andere vaste lasten</span>
+                    <input name="fixedCosts" inputmode="decimal" data-currency="eur" placeholder="€ 420">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.capacity">Aflosruimte</span>
+                    <input name="repaymentCapacity" inputmode="decimal" data-currency="eur" placeholder="€ 120">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.urgentCosts">Dringende eenmalige kosten</span>
+                    <input name="urgentCosts" inputmode="decimal" data-currency="eur" placeholder="€ 0">
+                  </label>
+                </div>
+              </section>
+
+              <section class="profile-section">
+                <header>
+                  <span>5</span>
+                  <div>
+                    <h3 data-i18n="profile.section.support">Zorg, opvang en regelingen</h3>
+                    <p data-i18n="profile.section.supportHelp">Nodig voor zorgtoeslag, kinderopvangtoeslag en gemeentelijke regelingen.</p>
+                  </div>
+                </header>
+                <div class="profile-fields">
+                  <label class="field">
+                    <span data-i18n="field.childcareCost">Kinderopvang per maand</span>
+                    <input name="childcareMonthlyCost" inputmode="decimal" data-currency="eur" placeholder="€ 0">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.childcareHours">Opvanguren per maand</span>
+                    <input name="childcareHours" type="number" min="0" max="690" placeholder="0">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.lowIncomeYears">Laag inkomen sinds</span>
+                    <select name="lowIncomeYears">
+                      <option value="0" data-i18n="lowIncome.lessThanOne">Korter dan 1 jaar</option>
+                      <option value="1" data-i18n="lowIncome.one">1 jaar</option>
+                      <option value="2" data-i18n="lowIncome.two">2 jaar</option>
+                      <option value="3" data-i18n="lowIncome.three">3+ jaar</option>
+                    </select>
+                  </label>
+                  <label class="toggle form-toggle">
+                    <input name="hasHealthInsurance" type="checkbox" checked>
+                    <span data-i18n="field.healthInsurance">Nederlandse zorgverzekering</span>
+                  </label>
+                  <label class="toggle form-toggle">
+                    <input name="worksOrStudies" type="checkbox">
+                    <span data-i18n="field.worksOrStudies">Werk, studie of inburgering</span>
+                  </label>
+                </div>
+              </section>
+            </form>
+          </section>
+        </section>
+
+        <section class="results-rail" id="benefits" data-step-panel="3" hidden>
+          <section class="summary-strip" aria-label="Summary">
+            <div class="metric">
+              <span data-i18n="metric.totalDebt">Totale schuld</span>
+              <strong id="totalDebtMetric">€0</strong>
+            </div>
+            <div class="metric">
+              <span data-i18n="metric.benefits">Mogelijke toeslagen</span>
+              <strong id="benefitsMetric">€0/j</strong>
+            </div>
+            <div class="metric">
+              <span data-i18n="metric.timeline">Looptijd</span>
+              <strong id="timelineMetric">-</strong>
+            </div>
+          </section>
+
+          <section class="panel result-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" data-i18n="stage.three">Stap 3</p>
+                <h2 data-i18n="benefits.title">Toeslagencheck</h2>
+              </div>
+            </div>
+            <div class="empty-state" id="benefitsEmpty" data-i18n="benefits.empty">Mogelijke regelingen verschijnen zodra er voldoende gegevens zijn.</div>
+            <div class="benefit-list" id="benefitList"></div>
+          </section>
+        </section>
+
+        <section class="results-rail" id="payoff" data-step-panel="4" hidden>
+          <section class="panel result-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" data-i18n="stage.four">Stap 4</p>
+                <h2 data-i18n="plan.title">Betaalplan</h2>
+              </div>
+            </div>
+            <div class="empty-state" id="planEmpty" data-i18n="plan.empty">Nog geen betaalplan.</div>
+            <div id="planOutput"></div>
+          </section>
+        </section>
+
+        <section class="results-rail" id="action-pack" data-step-panel="5" hidden>
+          <section class="panel result-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" data-i18n="stage.five">Stap 5</p>
+                <h2 data-i18n="actionPack.title">Actiepakket</h2>
+              </div>
+            </div>
+            <div class="empty-state" id="actionPackEmpty" data-i18n="actionPack.empty">Brieven en checklists verschijnen na de analyse.</div>
+            <div id="actionPackPreview"></div>
+          </section>
+        </section>
+      </div>
+
+      <nav class="step-nav" aria-label="Stapnavigatie">
+        <button class="ghost-button step-nav-button" id="previousStepButton" type="button" data-i18n="button.previous">Vorige</button>
+        <button class="primary-button step-nav-button" id="nextStepButton" type="button" data-i18n="button.next">Volgende</button>
+      </nav>
+    </main>
+
+    <template id="fileItemTemplate">
+      <article class="file-item">
+        <div>
+          <strong class="file-name"></strong>
+          <span class="file-meta"></span>
+        </div>
+        <span class="pill file-status"></span>
+      </article>
+    </template>
+
+    <div class="modal-backdrop" id="mobilePairingModal" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mobilePairingTitle">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow" data-i18n="mobilePairing.eyebrow">Telefoon koppelen</p>
+            <h2 id="mobilePairingTitle" data-i18n="mobilePairing.title">Scan om een documentfoto te maken</h2>
+          </div>
+          <button class="ghost-button compact" id="mobilePairingClose" type="button" data-i18n="mobilePairing.close">Sluiten</button>
+        </div>
+        <p class="small" data-i18n="mobilePairing.intro">Scan deze QR-code met uw telefoon. Foto's die u uploadt verschijnen automatisch in deze desktopzaak.</p>
+        <div class="qr-code" id="mobilePairingQr" aria-live="polite"></div>
+        <p class="pairing-url" id="mobilePairingUrl"></p>
+        <p class="status-line" id="mobilePairingStatus"></p>
+      </section>
+    </div>
+  </body>
+</html>

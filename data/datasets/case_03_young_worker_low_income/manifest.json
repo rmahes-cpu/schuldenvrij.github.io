@@ -1,0 +1,80 @@
+{
+  "id": "case_03_young_worker_low_income",
+  "title": "Young worker with small debts and likely zorgtoeslag",
+  "profile": {
+    "city": "Rotterdam",
+    "adults": 1,
+    "children": 0,
+    "netMonthlyIncome": 1420,
+    "annualIncome": 22600,
+    "rent": 710,
+    "assets": 300
+  },
+  "generatedAt": "2026-04-25T12:02:33.717Z",
+  "documents": [
+    {
+      "id": "dienst_toeslagen_voorschotbeschikking_zorg",
+      "title": "Dienst Toeslagen - Voorschotbeschikking zorgtoeslag",
+      "kind": "benefit_notice",
+      "expected": {
+        "creditor": "Dienst Toeslagen",
+        "documentKind": "benefit"
+      },
+      "files": {
+        "pdf": "data/datasets/case_03_young_worker_low_income/documents/dienst_toeslagen_voorschotbeschikking_zorg.pdf",
+        "text": "data/datasets/case_03_young_worker_low_income/text/dienst_toeslagen_voorschotbeschikking_zorg.txt",
+        "photo": "data/datasets/case_03_young_worker_low_income/photos/dienst_toeslagen_voorschotbeschikking_zorg.jpg",
+        "photos": [
+          "data/datasets/case_03_young_worker_low_income/photos/dienst_toeslagen_voorschotbeschikking_zorg.jpg"
+        ]
+      }
+    },
+    {
+      "id": "telecom_laatste_aanmaning",
+      "title": "Odido Nederland - Laatste aanmaning abonnement",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Odido Nederland",
+        "amount": 188.64,
+        "debtType": "commercial_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_03_young_worker_low_income/documents/telecom_laatste_aanmaning.pdf",
+        "text": "data/datasets/case_03_young_worker_low_income/text/telecom_laatste_aanmaning.txt",
+        "photo": "data/datasets/case_03_young_worker_low_income/photos/telecom_laatste_aanmaning.jpg",
+        "photos": [
+          "data/datasets/case_03_young_worker_low_income/photos/telecom_laatste_aanmaning.jpg"
+        ]
+      }
+    },
+    {
+      "id": "loonstrook_fietsenwinkel",
+      "title": "Fietsenwinkel Maas - Loonstrook",
+      "kind": "income_document",
+      "expected": {
+        "amount": 1420,
+        "documentKind": "income"
+      },
+      "files": {
+        "pdf": "data/datasets/case_03_young_worker_low_income/documents/loonstrook_fietsenwinkel.pdf",
+        "text": "data/datasets/case_03_young_worker_low_income/text/loonstrook_fietsenwinkel.txt"
+      }
+    },
+    {
+      "id": "waterbedrijf_betalingsherinnering",
+      "title": "Evides Waterbedrijf - Betalingsherinnering termijnbedragen",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Evides Waterbedrijf",
+        "amount": 94.2,
+        "debtType": "utilities",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_03_young_worker_low_income/documents/waterbedrijf_betalingsherinnering.pdf",
+        "text": "data/datasets/case_03_young_worker_low_income/text/waterbedrijf_betalingsherinnering.txt"
+      }
+    }
+  ]
+}

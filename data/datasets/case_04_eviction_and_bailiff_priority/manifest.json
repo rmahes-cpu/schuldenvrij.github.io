@@ -1,0 +1,82 @@
+{
+  "id": "case_04_eviction_and_bailiff_priority",
+  "title": "Urgent eviction-risk case with bailiff, tax, and commercial debt",
+  "profile": {
+    "city": "Amsterdam",
+    "adults": 1,
+    "children": 0,
+    "netMonthlyIncome": 1810,
+    "annualIncome": 29600,
+    "rent": 930,
+    "assets": 120
+  },
+  "generatedAt": "2026-04-25T12:02:33.903Z",
+  "documents": [
+    {
+      "id": "deurwaarder_exploot_huur",
+      "title": "LAVG Gerechtsdeurwaarders - Exploot en sommatie huurachterstand",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "LAVG Gerechtsdeurwaarders",
+        "amount": 3890.75,
+        "debtType": "rent_arrears",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_04_eviction_and_bailiff_priority/documents/deurwaarder_exploot_huur.pdf",
+        "text": "data/datasets/case_04_eviction_and_bailiff_priority/text/deurwaarder_exploot_huur.txt",
+        "photo": "data/datasets/case_04_eviction_and_bailiff_priority/photos/deurwaarder_exploot_huur.jpg",
+        "photos": [
+          "data/datasets/case_04_eviction_and_bailiff_priority/photos/deurwaarder_exploot_huur.jpg"
+        ]
+      }
+    },
+    {
+      "id": "gemeente_amsterdam_dwangbevel",
+      "title": "Gemeente Amsterdam Belastingen - Dwangbevel gemeentelijke belastingen",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Gemeente Amsterdam Belastingen",
+        "amount": 612.4,
+        "debtType": "government_tax",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_04_eviction_and_bailiff_priority/documents/gemeente_amsterdam_dwangbevel.pdf",
+        "text": "data/datasets/case_04_eviction_and_bailiff_priority/text/gemeente_amsterdam_dwangbevel.txt",
+        "photo": "data/datasets/case_04_eviction_and_bailiff_priority/photos/gemeente_amsterdam_dwangbevel.jpg",
+        "photos": [
+          "data/datasets/case_04_eviction_and_bailiff_priority/photos/gemeente_amsterdam_dwangbevel.jpg"
+        ]
+      }
+    },
+    {
+      "id": "intrum_webwinkel_vordering",
+      "title": "Intrum Nederland B.V. - Laatste aanmaning",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Intrum Nederland B.V.",
+        "amount": 2875.2,
+        "debtType": "commercial_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_04_eviction_and_bailiff_priority/documents/intrum_webwinkel_vordering.pdf",
+        "text": "data/datasets/case_04_eviction_and_bailiff_priority/text/intrum_webwinkel_vordering.txt"
+      }
+    },
+    {
+      "id": "uitkeringsspecificatie_participatiewet",
+      "title": "Gemeente Amsterdam Uitkering - Loonstrook",
+      "kind": "income_document",
+      "expected": {
+        "amount": 1810,
+        "documentKind": "income"
+      },
+      "files": {
+        "pdf": "data/datasets/case_04_eviction_and_bailiff_priority/documents/uitkeringsspecificatie_participatiewet.pdf",
+        "text": "data/datasets/case_04_eviction_and_bailiff_priority/text/uitkeringsspecificatie_participatiewet.txt"
+      }
+    }
+  ]
+}

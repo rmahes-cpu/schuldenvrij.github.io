@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-04-25T12:02:34.134Z",
+  "cases": [
+    {
+      "id": "case_01_single_parent_amsterdam",
+      "title": "Single parent in Amsterdam with urgent rent arrears and missed benefits",
+      "profile": {
+        "city": "Amsterdam",
+        "adults": 1,
+        "children": 2,
+        "netMonthlyIncome": 1690,
+        "annualIncome": 27900,
+        "rent": 820,
+        "assets": 950
+      },
+      "documentCount": 5,
+      "photoCount": 4,
+      "manifest": "data/datasets/case_01_single_parent_amsterdam/manifest.json"
+    },
+    {
+      "id": "case_02_childcare_overpayment_family",
+      "title": "Two-parent household with childcare mismatch and Toeslagen repayment",
+      "profile": {
+        "city": "Utrecht",
+        "adults": 2,
+        "children": 1,
+        "netMonthlyIncome": 3120,
+        "annualIncome": 48100,
+        "rent": 1040,
+        "assets": 4200
+      },
+      "documentCount": 5,
+      "photoCount": 4,
+      "manifest": "data/datasets/case_02_childcare_overpayment_family/manifest.json"
+    },
+    {
+      "id": "case_03_young_worker_low_income",
+      "title": "Young worker with small debts and likely zorgtoeslag",
+      "profile": {
+        "city": "Rotterdam",
+        "adults": 1,
+        "children": 0,
+        "netMonthlyIncome": 1420,
+        "annualIncome": 22600,
+        "rent": 710,
+        "assets": 300
+      },
+      "documentCount": 4,
+      "photoCount": 2,
+      "manifest": "data/datasets/case_03_young_worker_low_income/manifest.json"
+    },
+    {
+      "id": "case_04_eviction_and_bailiff_priority",
+      "title": "Urgent eviction-risk case with bailiff, tax, and commercial debt",
+      "profile": {
+        "city": "Amsterdam",
+        "adults": 1,
+        "children": 0,
+        "netMonthlyIncome": 1810,
+        "annualIncome": 29600,
+        "rent": 930,
+        "assets": 120
+      },
+      "documentCount": 4,
+      "photoCount": 2,
+      "manifest": "data/datasets/case_04_eviction_and_bailiff_priority/manifest.json"
+    },
+    {
+      "id": "case_05_higher_income_no_benefits_commercial",
+      "title": "Higher-income household with commercial debts and no obvious benefit eligibility",
+      "profile": {
+        "city": "Haarlem",
+        "adults": 2,
+        "children": 0,
+        "netMonthlyIncome": 5200,
+        "annualIncome": 78000,
+        "rent": 1450,
+        "assets": 31000
+      },
+      "documentCount": 4,
+      "photoCount": 2,
+      "manifest": "data/datasets/case_05_higher_income_no_benefits_commercial/manifest.json"
+    }
+  ]
+}

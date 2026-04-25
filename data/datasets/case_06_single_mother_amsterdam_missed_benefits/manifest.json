@@ -1,0 +1,222 @@
+{
+  "id": "case_06_single_mother_amsterdam_missed_benefits",
+  "title": "Single mother in Amsterdam with mixed-urgency debts and three missed benefits",
+  "profile": {
+    "city": "Amsterdam",
+    "adults": 1,
+    "children": 2,
+    "netMonthlyIncome": 1580,
+    "annualIncome": 25700,
+    "rent": 805,
+    "assets": 850
+  },
+  "generatedAt": "2026-04-25T15:50:26.409Z",
+  "expectedBenefits": [
+    "kwijtschelding_waterschapsbelasting",
+    "individuele_inkomenstoeslag_amsterdam",
+    "scholierenvergoeding_amsterdam"
+  ],
+  "expectedProfileGaps": [
+    {
+      "id": "children_count_and_ages",
+      "question": "Hoeveel kinderen woont u mee en hoe oud zijn ze?"
+    },
+    {
+      "id": "co_parent_or_partner",
+      "question": "Heeft u een toeslagpartner, geregistreerde partner, of medebewoner?"
+    },
+    {
+      "id": "years_on_low_income",
+      "question": "Hoe lang heeft u al een laag inkomen (in jaren)?"
+    }
+  ],
+  "expectedButtonRequisites": [
+    {
+      "id": "savings_under_2000",
+      "label": "Spaargeld onder EUR 2.000?",
+      "gates": [
+        "kwijtschelding_waterschapsbelasting",
+        "individuele_inkomenstoeslag_amsterdam"
+      ]
+    },
+    {
+      "id": "no_car_over_3500",
+      "label": "Geen auto met waarde boven EUR 3.500?",
+      "gates": [
+        "kwijtschelding_waterschapsbelasting"
+      ]
+    },
+    {
+      "id": "no_income_growth_3y",
+      "label": "Geen reeel uitzicht op hoger inkomen binnen 3 jaar?",
+      "gates": [
+        "individuele_inkomenstoeslag_amsterdam"
+      ]
+    },
+    {
+      "id": "iit_not_received_12m",
+      "label": "Geen Individuele Inkomenstoeslag ontvangen afgelopen 12 maanden?",
+      "gates": [
+        "individuele_inkomenstoeslag_amsterdam"
+      ]
+    },
+    {
+      "id": "kids_in_amsterdam_school",
+      "label": "Kinderen ingeschreven op school in Amsterdam?",
+      "gates": [
+        "scholierenvergoeding_amsterdam"
+      ]
+    },
+    {
+      "id": "scholierenvergoeding_not_received",
+      "label": "Geen scholierenvergoeding ontvangen voor deze kinderen dit schooljaar?",
+      "gates": [
+        "scholierenvergoeding_amsterdam"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "loonstrook_zorggroep_amstel",
+      "title": "Zorggroep Amstel - Loonstrook April 2026",
+      "kind": "income_document",
+      "expected": {
+        "amount": 1580,
+        "documentKind": "income"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/loonstrook_zorggroep_amstel.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/loonstrook_zorggroep_amstel.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/loonstrook_zorggroep_amstel.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/loonstrook_zorggroep_amstel.jpg"
+        ]
+      }
+    },
+    {
+      "id": "stadgenoot_huurachterstand_3_maanden",
+      "title": "Stadgenoot - Laatste waarschuwing huurachterstand en aankondiging ontruimingsprocedure",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Stadgenoot",
+        "amount": 2415,
+        "debtType": "rent_arrears",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/stadgenoot_huurachterstand_3_maanden.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/stadgenoot_huurachterstand_3_maanden.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/stadgenoot_huurachterstand_3_maanden.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/stadgenoot_huurachterstand_3_maanden.jpg"
+        ]
+      }
+    },
+    {
+      "id": "zilveren_kruis_premieachterstand",
+      "title": "Zilveren Kruis - 2e aanmaning premieachterstand basisverzekering",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Zilveren Kruis",
+        "amount": 420.3,
+        "debtType": "health_insurance",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/zilveren_kruis_premieachterstand.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/zilveren_kruis_premieachterstand.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/zilveren_kruis_premieachterstand.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/zilveren_kruis_premieachterstand.jpg"
+        ]
+      }
+    },
+    {
+      "id": "cjib_eerste_aanmaning_verkeersboete",
+      "title": "CJIB - Aanmaning verkeersboete - verhoging met 50%",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "CJIB",
+        "amount": 645,
+        "debtType": "cjib_fine",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/cjib_eerste_aanmaning_verkeersboete.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/cjib_eerste_aanmaning_verkeersboete.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/cjib_eerste_aanmaning_verkeersboete.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/cjib_eerste_aanmaning_verkeersboete.jpg"
+        ]
+      }
+    },
+    {
+      "id": "vattenfall_aanmaning_energie",
+      "title": "Vattenfall - Laatste aanmaning - voorkom afsluiting van uw energie",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Vattenfall",
+        "amount": 480.2,
+        "debtType": "utilities",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/vattenfall_aanmaning_energie.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/vattenfall_aanmaning_energie.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/vattenfall_aanmaning_energie.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/vattenfall_aanmaning_energie.jpg"
+        ]
+      }
+    },
+    {
+      "id": "intrum_kpn_14dagenbrief",
+      "title": "Intrum - Laatste aanmaning - 14-dagenbrief conform Wet Incassokosten (WIK)",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Intrum",
+        "amount": 224.8,
+        "debtType": "commercial_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/intrum_kpn_14dagenbrief.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/intrum_kpn_14dagenbrief.txt"
+      }
+    },
+    {
+      "id": "waternet_aanslag_waterschapsbelasting",
+      "title": "Waternet - Aanslag waterschapsbelasting 2026",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Waternet",
+        "amount": 316.2,
+        "debtType": "government_tax",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/waternet_aanslag_waterschapsbelasting.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/waternet_aanslag_waterschapsbelasting.txt",
+        "photo": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/waternet_aanslag_waterschapsbelasting.jpg",
+        "photos": [
+          "data/datasets/case_06_single_mother_amsterdam_missed_benefits/photos/waternet_aanslag_waterschapsbelasting.jpg"
+        ]
+      }
+    },
+    {
+      "id": "duo_herinnering_maandbedrag",
+      "title": "DUO - Herinnering - uw maandbedrag studieschuld is nog niet betaald",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "DUO",
+        "amount": 78.4,
+        "debtType": "study_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/documents/duo_herinnering_maandbedrag.pdf",
+        "text": "data/datasets/case_06_single_mother_amsterdam_missed_benefits/text/duo_herinnering_maandbedrag.txt"
+      }
+    }
+  ]
+}

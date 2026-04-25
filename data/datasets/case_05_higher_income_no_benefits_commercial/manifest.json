@@ -1,0 +1,81 @@
+{
+  "id": "case_05_higher_income_no_benefits_commercial",
+  "title": "Higher-income household with commercial debts and no obvious benefit eligibility",
+  "profile": {
+    "city": "Haarlem",
+    "adults": 2,
+    "children": 0,
+    "netMonthlyIncome": 5200,
+    "annualIncome": 78000,
+    "rent": 1450,
+    "assets": 31000
+  },
+  "generatedAt": "2026-04-25T12:02:34.133Z",
+  "documents": [
+    {
+      "id": "kvk_style_factuur_consultancy",
+      "title": "Noordzee Consultancy - Factuur kinderopvang",
+      "kind": "expense_document",
+      "expected": {
+        "creditor": "Noordzee Consultancy",
+        "amount": 2420,
+        "documentKind": "expense"
+      },
+      "files": {
+        "pdf": "data/datasets/case_05_higher_income_no_benefits_commercial/documents/kvk_style_factuur_consultancy.pdf",
+        "text": "data/datasets/case_05_higher_income_no_benefits_commercial/text/kvk_style_factuur_consultancy.txt",
+        "photo": "data/datasets/case_05_higher_income_no_benefits_commercial/photos/kvk_style_factuur_consultancy.jpg",
+        "photos": [
+          "data/datasets/case_05_higher_income_no_benefits_commercial/photos/kvk_style_factuur_consultancy.jpg"
+        ]
+      }
+    },
+    {
+      "id": "creditcard_ics_achterstand",
+      "title": "ICS Cards - Achterstand creditcardbetaling",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "ICS Cards",
+        "amount": 3240.55,
+        "debtType": "commercial_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_05_higher_income_no_benefits_commercial/documents/creditcard_ics_achterstand.pdf",
+        "text": "data/datasets/case_05_higher_income_no_benefits_commercial/text/creditcard_ics_achterstand.txt",
+        "photo": "data/datasets/case_05_higher_income_no_benefits_commercial/photos/creditcard_ics_achterstand.jpg",
+        "photos": [
+          "data/datasets/case_05_higher_income_no_benefits_commercial/photos/creditcard_ics_achterstand.jpg"
+        ]
+      }
+    },
+    {
+      "id": "incasso_meubelwinkel",
+      "title": "Bos Incasso - Laatste aanmaning",
+      "kind": "debt_notice",
+      "expected": {
+        "creditor": "Bos Incasso",
+        "amount": 1199.99,
+        "debtType": "commercial_debt",
+        "documentKind": "debt"
+      },
+      "files": {
+        "pdf": "data/datasets/case_05_higher_income_no_benefits_commercial/documents/incasso_meubelwinkel.pdf",
+        "text": "data/datasets/case_05_higher_income_no_benefits_commercial/text/incasso_meubelwinkel.txt"
+      }
+    },
+    {
+      "id": "loonstrook_partner_hoog_inkomen",
+      "title": "TechNova B.V. - Loonstrook",
+      "kind": "income_document",
+      "expected": {
+        "amount": 5200,
+        "documentKind": "income"
+      },
+      "files": {
+        "pdf": "data/datasets/case_05_higher_income_no_benefits_commercial/documents/loonstrook_partner_hoog_inkomen.pdf",
+        "text": "data/datasets/case_05_higher_income_no_benefits_commercial/text/loonstrook_partner_hoog_inkomen.txt"
+      }
+    }
+  ]
+}
